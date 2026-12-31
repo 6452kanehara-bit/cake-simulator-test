@@ -54,3 +54,14 @@ figure canvas{height:min(32svh,300px)}figcaption{font-size:13px;padding:4px}
 h1:focus{outline:none}
 .choices{flex-wrap:wrap;justify-content:flex-end;max-width:75%}
 @media(max-width:380px){.choices{max-width:100%}}
+.order{
+  display:block;
+  background-color:#a33556;
+  color:#ffffff;
+  text-decoration:none;
+  border-radius:30px;
+  padding:13px;
+  margin-top:12px;
+  text-align:center;
+  font-weight:bold;
+}
