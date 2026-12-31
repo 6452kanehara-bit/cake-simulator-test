@@ -22,7 +22,7 @@ async function paint(canvas, id) {
   canvas.ticket = ticket;
   const save = app.querySelector('#save');
   if (save) save.disabled = true;
-  const error = canvas.nextElementSibling;
+  const error = canvas.closest('.pic').querySelector('.error');
   error.textContent = '';
   const paths = designs[id].layers.map(([part],i) =>
     'images/' + part + '-' + choices[id][i] + '.png').filter(path => !path.endsWith('-none.png'));
@@ -111,6 +111,21 @@ function show(step) {
         app.querySelector('.error').textContent = '端末から直接開く場合は、同梱の CakePalette-v2.html をご利用ください。';
       }
     };
+    if (!editing) {
+      // 全デザイン共通のBASE商品ページ
+      const productUrl = 'https://meril.buyshop.jp/items/166031073?fbclid=PAVERFWAWjLf9leHRuA2FlbQIxMABwZG9mAmZkaWQWUVJfr0bKqvdNjzCefA59aMssWtqyi3NydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp8WpzXIy1NaeHKKOROq-oiLFaxzygs4x6SR4fSvlw8nfeRHSJMOaSgvMtKUg_aem_JSeGAcmku6hOyWXVvwF4Qg';
+      const imageLink = document.createElement('a');
+      imageLink.href = productUrl;
+      imageLink.setAttribute('aria-label', design.name + 'の注文ページを開く');
+      canvas.replaceWith(imageLink);
+      imageLink.append(canvas);
+
+      const order = document.createElement('a');
+      order.href = productUrl;
+      order.className = 'order';
+      order.textContent = 'このケーキを注文する';
+      panel.append(order);
+    }
     paint(canvas,active);
   }
   app.querySelector('h1').focus({preventScroll:true});
