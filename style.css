@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+body{margin:0;color:#50343c;background:#fffaf6;font:15px/1.6 system-ui,sans-serif}
+header,nav,.row,.actions,.choices,.card b{display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 6%;background:white;border-bottom:1px solid #eedfda}
+i{font:italic 32px Georgia,serif;color:#9b3655}
+nav{gap:12px;color:#77666a;font-size:13px}
+span{padding:7px 14px;border-radius:24px}
+[aria-current]{background:#fce7ed;color:#92294d;font-weight:bold}
+main{max-width:1100px;margin:auto;text-align:center;padding:36px 22px}
+small{font:bold 12px Georgia;color:#ac4263;letter-spacing:.2em}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:.05em;margin:6px 0 26px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+button{cursor:pointer;background:white;font:inherit;color:inherit;border:1px solid #ecdbd9;border-radius:16px;padding:12px}
+.card{width:30%;padding:10px;text-align:left;box-shadow:0 6px 18px #76314508}
+.card b{padding:10px 5%;font-size:16px}
+.card b:after{content:'›';font:24px Georgia;color:#ae4160}
+.pic{background:radial-gradient(ellipse at center,#fff,#ffedf0);border-radius:12px}
+.card:nth-child(even) .pic{background:radial-gradient(ellipse at center,#fff,#e8f4fb)}
+canvas{width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.card canvas{height:clamp(175px,26vh,265px)}
+button:hover{border-color:#ac4263}
+button:focus-visible{outline:3px solid #7554aa}
+.work{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:start}
+figure{margin:0;position:sticky;top:12px;padding:12px}
+figcaption{font-weight:bold;padding:8px}
+.panel{padding:8px 24px 22px;border:1px solid #efdfdc;background:white;border-radius:20px}
+.row{padding:12px 0;border-bottom:1px solid #f1e8e5;font-size:14px;text-align:left;gap:6px}
+.choices{gap:6px}
+.choices button{font-size:11px;min-width:58px;padding:4px;border-radius:10px;border-color:transparent}
+.choices button[aria-pressed=true]{border-color:#b23c61;background:#fff4f6}
+em{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid #65354922;font:700 16px system-ui;vertical-align:middle}
+.choices em{display:grid;margin:auto}
+[aria-pressed=true] em:after{content:'✓'}
+.actions{margin-top:22px;gap:10px}
+.actions button{border-radius:30px;font-weight:bold;font-size:14px;padding:13px 18px}
+.primary{flex:1;background:#a33556;color:white}
+.primary:hover{background:#872642}
+button:disabled{opacity:.5;cursor:wait}
+.error{color:#902142;font-size:13px}
+@media(max-width:800px){
+header{flex-direction:column;gap:12px;padding:12px}
+i{font-size:26px}nav{gap:2px}span{padding:5px 10px}
+main{padding:18px 10px}h1{margin-bottom:16px}
+.grid{gap:10px}.card{width:48%;padding:5px}.card canvas{height:auto}
+.card b{font-size:clamp(11px,3.2vw,16px);padding:6px 2px}
+.work{display:block;max-width:520px;margin:auto}
+figure{top:0;z-index:1;padding:0;box-shadow:0 3px 12px #88445610}
+figure canvas{height:min(32svh,300px)}figcaption{font-size:13px;padding:4px}
+.panel{padding:4px 10px 16px}.row{font-size:13px;padding:8px 0}
+.choices{gap:2px}.choices button{min-width:48px;padding:3px 1px}
+.actions button{font-size:13px;padding:12px}
+}
+@media(max-width:380px){.row:has(button){flex-direction:column}.choices{width:100%}.choices button{flex:1}}
+h1:focus{outline:none}
+.choices{flex-wrap:wrap;justify-content:flex-end;max-width:75%}
+@media(max-width:380px){.choices{max-width:100%}}
